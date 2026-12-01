@@ -243,6 +243,7 @@ test('run `cli --check --quiet` on 1 bad file', macro.testCLI, {
 })
 
 test('run `cli` on 2 bad files', macro.testCLI, {
+  unorderedFileList: true,
   fixtures: Array.from({ length: 2 }, (_, index) => ({
     file: `bad-${index + 1}/package.json`,
     content: badJson,
@@ -253,6 +254,7 @@ test('run `cli` on 2 bad files', macro.testCLI, {
 })
 
 test('run `cli --check` on 2 bad files', macro.testCLI, {
+  unorderedFileList: true,
   fixtures: Array.from({ length: 2 }, (_, index) => ({
     file: `bad-${index + 1}/package.json`,
     content: badJson,
@@ -283,6 +285,7 @@ test('run `cli --check --quiet` on 2 bad files', macro.testCLI, {
 })
 
 test('run `cli` on 2 good files and 2 bad files', macro.testCLI, {
+  unorderedFileList: true,
   fixtures: [
     ...Array.from({ length: 2 }, (_, index) => ({
       file: `bad-${index + 1}/package.json`,
@@ -317,6 +320,7 @@ test('run `cli --quiet` on 2 good files and 2 bad files', macro.testCLI, {
 })
 
 test('run `cli --check` on 2 good files and 2 bad files', macro.testCLI, {
+  unorderedFileList: true,
   fixtures: [
     ...Array.from({ length: 2 }, (_, index) => ({
       file: `bad-${index + 1}/package.json`,
