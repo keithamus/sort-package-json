@@ -213,6 +213,14 @@ async function testCLI(t, { fixtures = [], args, message, stdin }) {
   )
 }
 
+function stripDebuggerDiagnostics(stderr) {
+  // Node's debugger writes these messages to stderr outside the CLI itself.
+  return stderr.replace(
+    /^(?:Debugger attached\.|Waiting for the debugger to disconnect\.\.\.)(?:\r?\n|$)/gm,
+    '',
+  )
+}
+
 function runCLI({ args = [], cwd = process.cwd(), stdin }) {
   return new Promise((resolve) => {
     const cp = execFile(
@@ -220,7 +228,11 @@ function runCLI({ args = [], cwd = process.cwd(), stdin }) {
       [cliScript, ...args],
       { cwd },
       (error, stdout, stderr) => {
-        resolve({ errorCode: error && error.code, stdout, stderr })
+        resolve({
+          errorCode: error && error.code,
+          stdout,
+          stderr: stripDebuggerDiagnostics(stderr),
+        })
       },
     )
     if (stdin) {
@@ -262,4 +274,5 @@ export {
   sortPackageJsonAsString,
   keysToObject,
   cliScript,
+  stripDebuggerDiagnostics,
 }
