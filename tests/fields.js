@@ -307,6 +307,34 @@ test('wireit', macro.sortObject, {
   },
 })
 
+test('typescript', macro.sortObject, {
+  path: 'typescript',
+  value: {
+    unknownField: true,
+    contentMapper: {
+      unknownOption: 'b',
+      outputExtensions: { '.vue': '.ts', '.mdx': '.js' },
+      extensions: ['.vue', '.mdx'],
+      exec: ['node', 'server.js', '--port', '0'],
+      dynamicConfig: true,
+      anotherUnknownOption: 'a',
+      compilerOptions: ['module', 'jsx'],
+    },
+  },
+  expect: {
+    contentMapper: {
+      compilerOptions: ['jsx', 'module'],
+      dynamicConfig: true,
+      exec: ['node', 'server.js', '--port', '0'],
+      extensions: ['.mdx', '.vue'],
+      outputExtensions: { '.mdx': '.js', '.vue': '.ts' },
+      anotherUnknownOption: 'a',
+      unknownOption: 'b',
+    },
+    unknownField: true,
+  },
+})
+
 test('pnpm', macro.sortObject, {
   path: 'pnpm',
   value: {

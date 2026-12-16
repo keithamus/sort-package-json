@@ -289,6 +289,23 @@ const sortWireit = onObject((wireit) =>
     ),
   ),
 )
+// https://github.com/microsoft/typescript-go (TypeScript 7.1 content mappers)
+const sortTypeScriptContentMapper = pipe([
+  sortObjectBy([
+    'compilerOptions',
+    'dynamicConfig',
+    'exec',
+    'extensions',
+    'outputExtensions',
+  ]),
+  overProperty('compilerOptions', sortArray),
+  overProperty('extensions', sortArray),
+  overProperty('outputExtensions', sortObject),
+])
+const sortTypeScript = pipe([
+  sortObjectBy(['contentMapper']),
+  overProperty('contentMapper', sortTypeScriptContentMapper),
+])
 const sortDevEngines = overProperty(
   'packageManager',
   sortObjectBy(['name', 'version', 'onFail']),
@@ -531,6 +548,7 @@ const fields = [
   { key: 'nodemonConfig', over: sortObject },
   { key: 'browserify', over: sortObject },
   { key: 'babel', over: sortObject },
+  { key: 'typescript', over: sortTypeScript },
   { key: 'browserslist' },
   { key: 'xo', over: sortObject },
   { key: 'prettier', over: sortPrettierConfig },
