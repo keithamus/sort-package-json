@@ -160,7 +160,10 @@ function asItIs(t, { path, options }, excludeTypes = []) {
   }
 }
 
-async function testCLI(t, { fixtures = [], args, message, stdin }) {
+async function testCLI(
+  t,
+  { fixtures = [], args, message, stdin, unorderedFileList },
+) {
   const temporaryDirectory = tempy.temporaryDirectory()
 
   fixtures = fixtures.map(({ file = 'package.json', content, expect }) => {
@@ -197,6 +200,15 @@ async function testCLI(t, { fixtures = [], args, message, stdin }) {
 
   for (const { actual, expect, file } of fixtures) {
     t.is(actual, expect, `\`${file}\` content is expected.`)
+  }
+
+  // Glob order can vary. Keep the blank line and the summary exactly as printed.
+  if (unorderedFileList) {
+    const separator = result.stdout.indexOf('\n\n')
+    if (separator !== -1) {
+      const files = result.stdout.slice(0, separator).split('\n')
+      result.stdout = files.sort().join('\n') + result.stdout.slice(separator)
+    }
   }
 
   t.snapshot(
