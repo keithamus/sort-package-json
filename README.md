@@ -225,6 +225,7 @@ console.log(Object.keys(sorted))
 - [semantic-release](https://github.com/semantic-release/semantic-release)
 - [stylelint](https://github.com/stylelint/stylelint)
 - [Tap](https://node-tap.org/)
+- [TypeScript](https://www.typescriptlang.org/)
 - [xojs](https://github.com/xojs/xo)
 
 _Alphabetically ordered._
@@ -374,6 +375,7 @@ The default order is exported as a `sortOrder` object.
 1. `nodemonConfig`
 1. `browserify`
 1. `babel`
+1. `typescript`
 1. `browserslist`
 1. `xo`
 1. `prettier`

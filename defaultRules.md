@@ -67,6 +67,7 @@ _Note: when a specific key order is used, any other keys will be sorted in the e
 | nodemonConfig         | Key sort                                                                       |
 | browserify            | Key sort                                                                       |
 | babel                 | Key sort                                                                       |
+| typescript            | [TypeScript sort](#typescript)                                                 |
 | browserslist          |                                                                                |
 | xo                    | Key sort                                                                       |
 | prettier              | [Prettier sort](#prettier)                                                     |
@@ -162,6 +163,21 @@ Item order:
 ### Prettier
 
 Keys are sorted alphabetically except for `overrides`, which is placed last. Keys are also sorted in `overrides` and `overrides.options` items.
+
+### TypeScript
+
+The `typescript` field holds settings TypeScript reads from a package's `package.json`. Since TypeScript 7.1 it can declare a [content mapper](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-rc/) under `contentMapper`, which is placed first. Other keys follow alphabetically.
+
+Inside `contentMapper`:
+
+| Key              | Rules                         |
+| ---------------- | ----------------------------- |
+| compilerOptions  | Sorted alphabetically         |
+| dynamicConfig    |                               |
+| exec             | Kept as is (command and args) |
+| extensions       | Sorted alphabetically         |
+| outputExtensions | Key sort                      |
+| _remaining_      | Alphabetical                  |
 
 ### Wireit
 
