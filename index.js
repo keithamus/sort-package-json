@@ -613,12 +613,16 @@ const overFields = pipe(
 
 function editStringJSON(json, over) {
   if (typeof json === 'string') {
+    // `JSON.parse` rejects a leading BOM, but npm and Node.js accept it in package.json
+    const bom = json.startsWith('\uFEFF') ? '\uFEFF' : ''
+    json = json.slice(bom.length)
     const { indent, type } = detectIndent(json)
     const endCharacters = json.slice(-1) === '\n' ? '\n' : ''
     const newline = detectNewline(json)
     json = JSON.parse(json)
 
     let result =
+      bom +
       JSON.stringify(over(json), null, type === 'tab' ? '\t' : indent) +
       endCharacters
     if (newline === '\r\n') {
